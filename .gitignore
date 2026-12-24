@@ -1,0 +1,10 @@
+node_modules/
+dist/
+audit/
+audit.mjs
+reviews.mjs
+photos.mjs
+check.mjs
+screenshots/
+*.zip
+
