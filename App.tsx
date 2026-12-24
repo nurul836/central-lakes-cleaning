@@ -197,7 +197,7 @@ const alt: Record<string, string> = {
   care: "Cleaner wiping a kitchen bench",
 };
 function Pic({ pic, eager = false }: { pic: string; eager?: boolean }) {
-  return (
+  const image = (
     <img
       src={pic + ".webp"}
       alt={alt[pic]}
@@ -205,13 +205,19 @@ function Pic({ pic, eager = false }: { pic: string; eager?: boolean }) {
       fetchPriority={eager ? "high" : "auto"}
     />
   );
+  return pic === "hero" ? (
+    <picture className="contents">
+      <source media="(max-width: 740px)" srcSet="hero-mobile.webp" />
+      {image}
+    </picture>
+  ) : image;
 }
 function Label({ children }: { children: Children }) {
   return <div className="label">{children}</div>;
 }
 function Stars() {
   return (
-    <span className="flex gap-1 text-[#ffbc43]" aria-label="Five stars">
+    <span className="flex gap-1 text-[#ffbc43]" role="img" aria-label="Five stars">
       {[1, 2, 3, 4, 5].map((i) => (
         <Star key={i} size={17} fill="currentColor" />
       ))}
